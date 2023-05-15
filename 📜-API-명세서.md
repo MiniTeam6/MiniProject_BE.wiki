@@ -1,4 +1,4 @@
-### 💡 User - 회원관련 기능
+## 💡 User - 회원관련 기능
 |API Path|HTTP Method|기능|
 |------|---|---|
 |/api/signup|POST|[🌟 회원가입](#---회원가입-POST-/api/user/signup)|
@@ -9,7 +9,7 @@
 |/api/user/myinfo|GET|🌟 마이페이지|
 |/api/user/myinfo|POST|🌟 내 정보 수정|
 
-### 💡 Admin - 회원관련 기능
+## 💡 Admin - 회원관련 기능
 |API Path|HTTP Method|기능|
 |------|---|---|
 |/api/admin/signup|GET|💖 회원가입 요청 리스트|
@@ -30,7 +30,7 @@
 |/api/user/event/list|GET|🌟 모든 유저 연차/당직 리스트(월별조회)|
 
 
-### 💡 Admin - 연차/당직관련 기능
+## 💡 Admin - 연차/당직관련 기능
 |API Path|HTTP Method|기능|
 |------|---|---|
 |/api/admin/annual/order|POST|💖 연차 승인|
@@ -41,7 +41,7 @@
 |/api/admin/duty/approval|GET|💖 결재된 당직 리스트|
 
 
-### - 회원가입 POST /api/user/signup
+## - 회원가입 POST /api/user/signup
 - 회원가입 Default info
     - Role : USER
     - Status : false (관리자의 가입요청승인을 받아야 true로 변경)
