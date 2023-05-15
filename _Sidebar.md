@@ -1,2 +1,2 @@
-- 📜 API 명세서
+- [📜 API 명세서](https://github.com/MiniTeam6/MiniProject_BE/wiki/%F0%9F%93%9C-API-%EB%AA%85%EC%84%B8%EC%84%9C)
 - 📨 요청 / 응답데이터
