@@ -52,11 +52,11 @@
 image 
 
 "signupInDTO" : {
-					"username":"김김김",
-					"password": "aaaa1234@@",
-					"email": "email2@email.com",
-					"phone": "010-1111-1111"
-				}
+	"username":"김김김",
+	"password": "aaaa1234@@",
+	"email": "email2@email.com",
+	"phone": "010-1111-1111"
+	}
 ```
 
 - Form데이터 형식
