@@ -1,4 +1,3 @@
-## 📜 API 명세서
 ### 💡 User - 회원관련 기능
 |API Path|HTTP Method|기능|
 |------|---|---|
@@ -93,7 +92,8 @@ image
 }
 ```
 
-- 
+- email : 유효성 검사(이메일 형식)
+- password : 영문, 숫자, 특수문자 유효성 검사
 
 ### 📬 응답 데이터
 
@@ -117,4 +117,244 @@ Header : 토큰 반환
     }
 }
 ```
+### - 이메일 중복체크 GET /api/email
+### 요청 데이터
 
+```json
+localhost:8080/api/emailcheck?email=email2@email.com
+```
+
+- 확인할 이메일 주소 쿼리스트링에 담아 요청
+
+### 응답 데이터
+
+- 중복 이메일이 있을 경우 (사용 X)
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": true
+}
+```
+
+- 중복되는 이메일이 없을경우
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": false
+}
+```
+### - 유저리스트 GET /api/user/users
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": [
+        {
+            "id": 1,
+            "username": "사르",
+            "email": "ssar@nate.com",
+            "phone": "010-1234-1234",
+            "role": "ADMIN",
+            "imageUri": "https://test",
+            "thumbnailUri": "https://test",
+            "createAt": "2023-05-11T19:06:37.818976",
+            "updateAt": "2023-05-11T19:06:37.808469"
+        },
+        {
+            "id": 2,
+            "username": "코스",
+            "email": "cos@nate.com",
+            "phone": "010-1234-1234",
+            "role": "USER",
+            "imageUri": "https://test",
+            "thumbnailUri": "https://test",
+            "createAt": "2023-05-11T19:06:37.965991",
+            "updateAt": "2023-05-11T19:06:37.965612"
+        }
+    ]
+```
+### - 유저 상세정보 GET /api/user/users/{id}
+### 요청 데이터
+
+```json
+/user/users/{id}
+```
+
+- PathVariable형식으로 User id로 정보요청
+
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "id": 1,
+        "username": "사르",
+        "email": "ssar@nate.com",
+        "phone": "010-1234-1234",
+        "imageUri": "https://test",
+        "thumbnailUri": "https://test",
+        "role": "ADMIN",
+        "status": true,
+        "createdAt": "2023-05-11T19:06:37.818976",
+        "updatedAt": "2023-05-11T19:06:37.808469",
+		"annualCount":15
+    }
+}
+```
+### -마이페이지
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "id": 2,
+        "username": "코스",
+        "email": "cos@nate.com",
+        "phone": "010-1234-1234",
+        "imageUri": "https://test",
+        "thumbnailUri": "https://test",
+        "role": "USER",
+        "status": true,
+        "createdAt": "2023-05-11T19:06:37.965991",
+        "updatedAt": "2023-05-11T19:06:37.965612",
+				"annualCount":15
+    }
+}
+```
+### 내 정보 수정 POST /api/user/myinfo
+### 요청 데이터
+
+```json
+image (필수아님)
+"modifyInDTO":{
+									"username":"이이이",
+									"password":"bbb1234!!",
+									"phone":"010-1111-2222"
+							}
+```
+
+- 이메일 수정불가
+- 이미지는 필수아님
+- 나머지 정보 필수, 유효성 검사 O
+
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "id": 2,
+		"username":"이이이",
+		"password":"bbb1234!!",
+		"phone":"010-1111-2222",
+        "email": "cos@nate.com",
+        "imageUri": "https://test",
+        "thumbnailUri": "https://test",
+        "role": "USER",
+        "status": false,
+        "createdAt": "2023-05-11T19:06:37.965991",
+        "updatedAt": "2023-05-11T19:06:37.965612"
+    }
+}
+```
+### - 내 연차 리스트 GET /api/user/myannual
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "content": [
+            {
+                "eventId": 1,
+                "eventType": "ANNUAL",
+                "startDate": "2023-06-01",
+                "endDate": "2023-06-30",
+                "createdAt": "2023-05-11T19:06:38.087973",
+                "updatedAt": null,
+                "orderState": "WAITING"
+            }
+        ],
+        "pageable": {
+            "sort": {
+                "empty": true,
+                "sorted": false,
+                "unsorted": true
+            },
+            "offset": 0,
+            "pageNumber": 0,
+            "pageSize": 8,
+            "paged": true,
+            "unpaged": false
+        },
+        "size": 8,
+        "first": true,
+        "last": true,
+        "number": 0,
+        "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+        },
+        "numberOfElements": 1,
+        "empty": false
+    }
+}
+```
+### - 내 당직 리스트 GET /api/user/myduty
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "content": [
+            {
+                "eventId": 2,
+                "eventType": "DUTY",
+                "startDate": "2023-06-01",
+                "endDate": "2023-06-01",
+                "createdAt": "2023-05-11T19:06:38.089457",
+                "updatedAt": null,
+                "orderState": "WAITING"
+            }
+        ],
+        "pageable": {
+            "sort": {
+                "empty": true,
+                "sorted": false,
+                "unsorted": true
+            },
+            "offset": 0,
+            "pageNumber": 0,
+            "pageSize": 8,
+            "paged": true,
+            "unpaged": false
+        },
+        "size": 8,
+        "first": true,
+        "last": true,
+        "number": 0,
+        "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+        },
+        "numberOfElements": 1,
+        "empty": false
+    }
+}
+```
