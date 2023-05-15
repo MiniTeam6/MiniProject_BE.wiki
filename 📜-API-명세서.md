@@ -1,7 +1,7 @@
 ### 💡 User - 회원관련 기능
 |API Path|HTTP Method|기능|
 |------|---|---|
-|/api/signup|POST|[🌟 회원가입](### - 회원가입 POST /api/user/signup)|
+|/api/signup|POST|[🌟 회원가입](#---회원가입-POST-/api/user/signup)|
 |/api/login|POST|🌟 로그인|
 |/api/email|GET|🌟 이메일 중복체크|
 |/api/user/users|GET|🌟 유저 리스트|
