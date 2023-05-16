@@ -18,7 +18,7 @@
 |/api/admin/role/update|GET|💖 회원권한 업데이트|
 |/api/admin/search|GET|💖 회원 검색(유저정보 출력)|
 
-### 💡 User - 연차/당직관련 기능
+## 💡 User - 연차/당직관련 기능
 |API Path|HTTP Method|기능|
 |------|---|---|
 |/api/user/myannual|GET|🌟 내 연차 리스트|
