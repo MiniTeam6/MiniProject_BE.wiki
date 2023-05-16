@@ -41,7 +41,7 @@
 |/api/admin/duty/approval|GET|💖 결재된 당직 리스트|
 
 
-## - 회원가입 POST /api/user/signup
+## 회원가입 POST /api/user/signup
 - 회원가입 Default info
     - Role : USER
     - Status : false (관리자의 가입요청승인을 받아야 true로 변경)
@@ -82,7 +82,7 @@ image
     }
 }
 ```
-### - 로그인 POST /api/login
+## 로그인 POST /api/login
 ### 📨 요청 데이터
 
 ```json
@@ -117,7 +117,7 @@ Header : 토큰 반환
     }
 }
 ```
-### - 이메일 중복체크 GET /api/email
+## 이메일 중복체크 GET /api/email
 ### 요청 데이터
 
 ```json
@@ -147,7 +147,7 @@ localhost:8080/api/emailcheck?email=email2@email.com
     "data": false
 }
 ```
-### - 유저리스트 GET /api/user/users
+## 유저리스트 GET /api/user/users
 ### 응답 데이터
 
 ```json
@@ -179,7 +179,7 @@ localhost:8080/api/emailcheck?email=email2@email.com
         }
     ]
 ```
-### - 유저 상세정보 GET /api/user/users/{id}
+## 유저 상세정보 GET /api/user/users/{id}
 ### 요청 데이터
 
 ```json
@@ -209,7 +209,7 @@ localhost:8080/api/emailcheck?email=email2@email.com
     }
 }
 ```
-### -마이페이지
+##마이페이지
 ### 응답 데이터
 
 ```json
@@ -231,7 +231,7 @@ localhost:8080/api/emailcheck?email=email2@email.com
     }
 }
 ```
-### 내 정보 수정 POST /api/user/myinfo
+## 내 정보 수정 POST /api/user/myinfo
 ### 요청 데이터
 
 ```json
@@ -268,7 +268,7 @@ image (필수아님)
     }
 }
 ```
-### - 내 연차 리스트 GET /api/user/myannual
+## 내 연차 리스트 GET /api/user/myannual
 ### 응답 데이터
 
 ```json
@@ -313,7 +313,7 @@ image (필수아님)
     }
 }
 ```
-### - 내 당직 리스트 GET /api/user/myduty
+## 내 당직 리스트 GET /api/user/myduty
 ### 응답 데이터
 
 ```json
@@ -358,3 +358,187 @@ image (필수아님)
     }
 }
 ```
+## 가장 빠른 연차/당직 (D-day) GET /api/user/nextevent
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "nextAnnualDate": "2023-05-14",
+        "annualDDay": 3,
+        "nextDutyDate": null,
+        "dutyDDay": null
+    }
+}
+```
+
+## 연차/당직 신청 POST /api/user/event/add
+### 요청 데이터
+
+```json
+{
+		"eventType":"ANNUAL"
+		"startDate":"yyyy-MM-dd"
+		"endDate":"yyyy-MM-dd"
+		"count":3
+}
+```
+
+- eventType : 연차 → `ANNUAL` | 당직 → `DUTY`
+- 연차일 경우 startDate, endDate, count(연차사용일) 모두 작성
+- 당직일 경우 startDate에 당직일 작성
+
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "eventId": 3,
+        "userId": 2,
+        "eventType": "ANNUAL",
+        "id": 2,
+        "startDate": "2023-05-14",
+        "endDate": "2023-05-19",
+        "createdAt": "2023-05-11T20:53:11.542257",
+        "updatedAt": null
+    }
+}
+```
+
+- 당직일 경우
+    - eventType: `DUTY` 로 반환
+    - 당직일: date로 반환
+
+## 연차/당직 신청취소 POST /api/user/event/cancel
+### 요청 데이터
+
+```json
+{
+		"eventId":3,
+		"eventType":"DUTY"
+}
+```
+
+- eventType : `ANNUAL|DUTY`
+
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": true
+}
+```
+
+- 이미 승인처리된 이벤트 취소 불가
+- 실패할 경우 500에러
+
+## 연차/당직 신청수정 POST /api/user/event/modify
+### 요청 데이터
+
+```json
+{
+	"eventId":4
+	"eventType":"ANNUAL"
+	"startDate":"yyyy-MM-dd"
+	"endDate":"yyyy-MM-dd"
+	"count":3
+}
+```
+
+### 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": {
+        "eventId": 4,
+        "userId": 2,
+        "eventType": "ANNUAL",
+        "startDate": "2023-05-14",
+        "endDate": "2023-05-19",
+	"count":3,
+        "createdAt": "2023-05-11T20:53:11.542257",
+        "updatedAt": null
+    }
+}
+```
+## 연차/당직 리스트 (월별조회) GET /api/user/event/list
+### 요청 데이터
+
+```json
+/api/user/event/list?eventType=ANNUAL&yearMonth=2023-05
+```
+
+- eventType : `ANNUAL or DUTY` 없으면 같이 조회
+- yearMonth : `yyyy-mm` 없으면 전체 기간 조회
+- eventType, yearMonth → 설정안하면 모든 리스트 출력
+    - 파라미터 넣는 법 및 예시
+    `/api/user/event/list`
+    → 아무 것도 없으면 디폴트로만
+    연차+당직, 전체기간
+    `/api/user/event/list?eventType=ANNUAL&yearMonth=2023-05`
+    → 연차, 5월
+
+## 응답 데이터
+
+```json
+{
+    "status": 200,
+    "msg": "성공",
+    "data": [
+        {
+            "eventId": 3,
+            "userId": 2,
+            "userName": "코스",
+            "userEmail": "cos@nate.com",
+            "userImageUri": "https://test",
+            "userThumbnailUri": "https://test",
+            "eventType": "ANNUAL",
+            "id": null,
+            "startDate": "2023-05-06",
+            "endDate": "2023-05-06",
+            "createdAt": "2023-05-12T18:12:53.78334",
+            "updatedAt": null,
+            "orderState": null
+        },
+        {
+            "eventId": 4,
+            "userId": 2,
+            "userName": "코스",
+            "userEmail": "cos@nate.com",
+            "userImageUri": "https://test",
+            "userThumbnailUri": "https://test",
+            "eventType": "ANNUAL",
+            "id": null,
+            "startDate": "2023-05-06",
+            "endDate": "2023-05-06",
+            "createdAt": "2023-05-12T18:12:55.949204",
+            "updatedAt": null,
+            "orderState": null
+        },
+        {
+            "eventId": 5,
+            "userId": 2,
+            "userName": "코스",
+            "userEmail": "cos@nate.com",
+            "userImageUri": "https://test",
+            "userThumbnailUri": "https://test",
+            "eventType": "ANNUAL",
+            "id": null,
+            "startDate": "2023-05-06",
+            "endDate": "2023-05-06",
+            "createdAt": "2023-05-12T18:12:56.641094",
+            "updatedAt": null,
+            "orderState": null
+        }
+    ]
+}
+```
+- DTO 를 돌려써서 오더스테이트가 null 로 나오지만 모두 승인된 연차당직만 보임
